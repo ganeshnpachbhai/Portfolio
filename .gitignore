@@ -1,0 +1,27 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+*.db
+backend/venv/
+backend/staticfiles/
+.venv/
+env/
+venv/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+
+# IDE & OS
+.DS_Store
+.vscode/
+.idea/
+*.log
