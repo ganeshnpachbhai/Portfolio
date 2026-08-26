@@ -50,29 +50,29 @@ const AdminDashboard = () => {
         achData,
         msgData,
       ] = await Promise.all([
-        getProjects(),
-        getSkills(),
-        getExperience(),
-        getEducation(),
-        getAchievements(),
+        getProjects().catch(() => []),
+        getSkills().catch(() => []),
+        getExperience().catch(() => []),
+        getEducation().catch(() => []),
+        getAchievements().catch(() => []),
         getContactMessages().catch(() => []),
       ]);
 
       const unreadCount = Array.isArray(msgData)
-        ? msgData.filter((m) => !m.is_read).length
+        ? msgData.filter((m) => !m?.is_read).length
         : 0;
 
       setStats({
-        projects: projectsData?.length || 0,
-        skills: skillsData?.length || 0,
-        experience: expData?.length || 0,
-        achievements: achData?.length || 0,
+        projects: Array.isArray(projectsData) ? projectsData.length : 0,
+        skills: Array.isArray(skillsData) ? skillsData.length : 0,
+        experience: Array.isArray(expData) ? expData.length : 0,
+        achievements: Array.isArray(achData) ? achData.length : 0,
         unreadMessages: unreadCount,
-        totalMessages: msgData?.length || 0,
+        totalMessages: Array.isArray(msgData) ? msgData.length : 0,
       });
 
-      setRecentProjects(projectsData?.slice(0, 4) || []);
-      setRecentMessages(msgData?.slice(0, 4) || []);
+      setRecentProjects(Array.isArray(projectsData) ? projectsData.slice(0, 4) : []);
+      setRecentMessages(Array.isArray(msgData) ? msgData.slice(0, 4) : []);
     } catch (err) {
       console.error("Dashboard overview fetch error:", err);
       setError("Unable to load overview stats.");
@@ -214,7 +214,7 @@ const AdminDashboard = () => {
                   </div>
                   <span className="overview-date">
                     <Clock size={12} />
-                    <span>{new Date(msg.created_at).toLocaleDateString()}</span>
+                    <span>{msg.created_at ? new Date(msg.created_at).toLocaleDateString() : ""}</span>
                   </span>
                 </div>
               ))}

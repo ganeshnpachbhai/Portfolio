@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api/";
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api/";
 
 const ACCESS_KEY = "portfolio_access_token";
 const REFRESH_KEY = "portfolio_refresh_token";
