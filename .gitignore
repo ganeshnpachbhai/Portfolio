@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+.venv/
+venv/
+ENV/
+
+# Environment files
+.env
+*.env
+
+# Static & Media
+/backend/staticfiles/
+/backend/media/
+
+# Frontend / Node
+node_modules/
+frontend/dist/
+.ds_store

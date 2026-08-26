@@ -18,7 +18,7 @@ def seed():
             email="ganeshpachbhai04@gmail.com",
             phone="8010179427",
             bio="Full-Stack Developer specializing in Python, Django REST Framework, and React.js. Passionate about building robust web applications, scalable REST APIs, and responsive user interfaces.",
-            summury="Dedicated developer with hands-on experience in full-stack web development, frontend frameworks, and database architecture. Technical Head at College Forum [TechnorIThm].",
+            summary="Dedicated developer with hands-on experience in full-stack web development, frontend frameworks, and database architecture. Technical Head at College Forum [TechnorIThm].",
             github_url="https://github.com/ganeshnpachbhai",
             linkedin_url="https://www.linkedin.com/in/ganesh-pachbhai-b341b8272/",
             profile_image="profile/Screenshot_2026-08-21_191733.png",
@@ -31,7 +31,7 @@ def seed():
         profile.email = "ganeshpachbhai04@gmail.com"
         profile.phone = "8010179427"
         profile.bio = "Full-Stack Developer specializing in Python, Django REST Framework, and React.js. Passionate about building robust web applications, scalable REST APIs, and responsive user interfaces."
-        profile.summury = "Dedicated developer with hands-on experience in full-stack web development, frontend frameworks, and database architecture. Technical Head at College Forum [TechnorIThm]."
+        profile.summary = "Dedicated developer with hands-on experience in full-stack web development, frontend frameworks, and database architecture. Technical Head at College Forum [TechnorIThm]."
         profile.github_url = "https://github.com/ganeshnpachbhai"
         profile.linkedin_url = "https://www.linkedin.com/in/ganesh-pachbhai-b341b8272/"
         profile.save()
