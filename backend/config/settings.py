@@ -64,20 +64,27 @@ INSTALLED_APPS = [
     "portfolio",
 ]
 
-# Cloudinary Storage integration (active when CLOUDINARY_CLOUD_NAME is provided)
-CLOUDINARY_CLOUD_NAME = os.environ.get("CLOUDINARY_CLOUD_NAME")
-CLOUDINARY_API_KEY = os.environ.get("CLOUDINARY_API_KEY")
-CLOUDINARY_API_SECRET = os.environ.get("CLOUDINARY_API_SECRET")
+# Cloudinary Storage integration (active when valid credentials are provided)
+CLOUDINARY_CLOUD_NAME = os.environ.get("CLOUDINARY_CLOUD_NAME", "").strip()
+CLOUDINARY_API_KEY = os.environ.get("CLOUDINARY_API_KEY", "").strip()
+CLOUDINARY_API_SECRET = os.environ.get("CLOUDINARY_API_SECRET", "").strip()
 
-if CLOUDINARY_CLOUD_NAME:
+IS_VALID_CLOUDINARY = (
+    bool(CLOUDINARY_CLOUD_NAME)
+    and bool(CLOUDINARY_API_KEY)
+    and bool(CLOUDINARY_API_SECRET)
+    and CLOUDINARY_CLOUD_NAME.lower() not in ("root", "your_cloud_name", "change_me", "none", "dummy")
+)
+
+if IS_VALID_CLOUDINARY:
     try:
         import cloudinary
         import cloudinary_storage
         INSTALLED_APPS = ["cloudinary_storage", "cloudinary"] + INSTALLED_APPS
         CLOUDINARY_STORAGE = {
             "CLOUD_NAME": CLOUDINARY_CLOUD_NAME,
-            "API_KEY": CLOUDINARY_API_KEY or "",
-            "API_SECRET": CLOUDINARY_API_SECRET or "",
+            "API_KEY": CLOUDINARY_API_KEY,
+            "API_SECRET": CLOUDINARY_API_SECRET,
             "MEDIA_TAG": "media",
             "RAW_MEDIA_ASSETS_EXTS": ["pdf", "doc", "docx", "txt", "zip", "rar", "csv"],
         }
@@ -92,6 +99,7 @@ if CLOUDINARY_CLOUD_NAME:
         }
     except ImportError:
         pass
+
 
 
 
