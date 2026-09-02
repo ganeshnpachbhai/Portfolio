@@ -64,43 +64,23 @@ INSTALLED_APPS = [
     "portfolio",
 ]
 
-# Cloudinary Storage integration (active when valid credentials are provided)
-CLOUDINARY_CLOUD_NAME = os.environ.get("CLOUDINARY_CLOUD_NAME", "").strip()
-CLOUDINARY_API_KEY = os.environ.get("CLOUDINARY_API_KEY", "").strip()
-CLOUDINARY_API_SECRET = os.environ.get("CLOUDINARY_API_SECRET", "").strip()
+# Optional Cloudinary Storage integration (active when configured and installed)
+CLOUDINARY_CLOUD_NAME = os.environ.get("CLOUDINARY_CLOUD_NAME")
+CLOUDINARY_API_KEY = os.environ.get("CLOUDINARY_API_KEY")
+CLOUDINARY_API_SECRET = os.environ.get("CLOUDINARY_API_SECRET")
 
-IS_VALID_CLOUDINARY = (
-    bool(CLOUDINARY_CLOUD_NAME)
-    and bool(CLOUDINARY_API_KEY)
-    and bool(CLOUDINARY_API_SECRET)
-    and CLOUDINARY_CLOUD_NAME.lower() not in ("root", "your_cloud_name", "change_me", "none", "dummy")
-)
-
-if IS_VALID_CLOUDINARY:
+if CLOUDINARY_CLOUD_NAME:
     try:
-        import cloudinary
         import cloudinary_storage
         INSTALLED_APPS = ["cloudinary_storage", "cloudinary"] + INSTALLED_APPS
         CLOUDINARY_STORAGE = {
             "CLOUD_NAME": CLOUDINARY_CLOUD_NAME,
-            "API_KEY": CLOUDINARY_API_KEY,
-            "API_SECRET": CLOUDINARY_API_SECRET,
-            "MEDIA_TAG": "media",
-            "RAW_MEDIA_ASSETS_EXTS": ["pdf", "doc", "docx", "txt", "zip", "rar", "csv"],
+            "API_KEY": CLOUDINARY_API_KEY or "",
+            "API_SECRET": CLOUDINARY_API_SECRET or "",
         }
         DEFAULT_FILE_STORAGE = "cloudinary_storage.storage.MediaCloudinaryStorage"
-        STORAGES = {
-            "default": {
-                "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
-            },
-            "staticfiles": {
-                "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage" if not DEBUG else "django.contrib.staticfiles.storage.StaticFilesStorage",
-            },
-        }
     except ImportError:
         pass
-
-
 
 
 MIDDLEWARE = [
@@ -247,14 +227,9 @@ else:
         "http://127.0.0.1:5173",
         "http://localhost:3000",
         "http://127.0.0.1:3000",
-        "https://portfolio-r57xxfj7r-ganeshnpachbhais-projects.vercel.app",
         "https://portfolio-oiiy.vercel.app",
         "https://portfolio-two-ashy-38.vercel.app",
     ]
-
-CORS_ALLOWED_ORIGIN_REGEXES = [
-    r"^https://.*\.vercel\.app$",
-]
 
 CSRF_TRUSTED_ORIGINS_ENV = os.environ.get("CSRF_TRUSTED_ORIGINS")
 if CSRF_TRUSTED_ORIGINS_ENV:
@@ -267,11 +242,9 @@ else:
         "http://127.0.0.1:5173",
         "http://localhost:3000",
         "http://127.0.0.1:3000",
-        "https://portfolio-r57xxfj7r-ganeshnpachbhais-projects.vercel.app",
         "https://portfolio-oiiy.vercel.app",
         "https://portfolio-two-ashy-38.vercel.app",
     ]
-
 
 
 # =============================================================================
