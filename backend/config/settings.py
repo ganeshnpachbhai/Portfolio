@@ -64,23 +64,35 @@ INSTALLED_APPS = [
     "portfolio",
 ]
 
-# Optional Cloudinary Storage integration (active when configured and installed)
+# Cloudinary Storage integration (active when CLOUDINARY_CLOUD_NAME is provided)
 CLOUDINARY_CLOUD_NAME = os.environ.get("CLOUDINARY_CLOUD_NAME")
 CLOUDINARY_API_KEY = os.environ.get("CLOUDINARY_API_KEY")
 CLOUDINARY_API_SECRET = os.environ.get("CLOUDINARY_API_SECRET")
 
 if CLOUDINARY_CLOUD_NAME:
     try:
+        import cloudinary
         import cloudinary_storage
         INSTALLED_APPS = ["cloudinary_storage", "cloudinary"] + INSTALLED_APPS
         CLOUDINARY_STORAGE = {
             "CLOUD_NAME": CLOUDINARY_CLOUD_NAME,
             "API_KEY": CLOUDINARY_API_KEY or "",
             "API_SECRET": CLOUDINARY_API_SECRET or "",
+            "MEDIA_TAG": "media",
+            "RAW_MEDIA_ASSETS_EXTS": ["pdf", "doc", "docx", "txt", "zip", "rar", "csv"],
         }
         DEFAULT_FILE_STORAGE = "cloudinary_storage.storage.MediaCloudinaryStorage"
+        STORAGES = {
+            "default": {
+                "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
+            },
+            "staticfiles": {
+                "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage" if not DEBUG else "django.contrib.staticfiles.storage.StaticFilesStorage",
+            },
+        }
     except ImportError:
         pass
+
 
 
 MIDDLEWARE = [
@@ -227,9 +239,14 @@ else:
         "http://127.0.0.1:5173",
         "http://localhost:3000",
         "http://127.0.0.1:3000",
+        "https://portfolio-r57xxfj7r-ganeshnpachbhais-projects.vercel.app",
         "https://portfolio-oiiy.vercel.app",
         "https://portfolio-two-ashy-38.vercel.app",
     ]
+
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r"^https://.*\.vercel\.app$",
+]
 
 CSRF_TRUSTED_ORIGINS_ENV = os.environ.get("CSRF_TRUSTED_ORIGINS")
 if CSRF_TRUSTED_ORIGINS_ENV:
@@ -242,9 +259,11 @@ else:
         "http://127.0.0.1:5173",
         "http://localhost:3000",
         "http://127.0.0.1:3000",
+        "https://portfolio-r57xxfj7r-ganeshnpachbhais-projects.vercel.app",
         "https://portfolio-oiiy.vercel.app",
         "https://portfolio-two-ashy-38.vercel.app",
     ]
+
 
 
 # =============================================================================

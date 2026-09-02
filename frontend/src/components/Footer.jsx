@@ -1,8 +1,9 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { getProfile } from "../services/portfolioService";
 import { useFetch } from "../hooks/useFetch";
 import ScrollReveal from "./motion/ScrollReveal";
-import { Mail, ArrowUp } from "lucide-react";
+import { Mail, ArrowUp, Lock } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./SocialIcons";
 
 const Footer = () => {
@@ -87,7 +88,13 @@ const Footer = () => {
         </ScrollReveal>
 
         <div className="footer-bottom">
-          <p>© {year} {profile?.name || "Ganesh Pachbhai"}. All rights reserved.</p>
+          <p>
+            © {year} {profile?.name || "Ganesh Pachbhai"}. All rights reserved. •{" "}
+            <Link to="/admin/login" className="footer-admin-link" title="Admin Portal">
+              <Lock size={12} style={{ display: "inline", verticalAlign: "middle", marginRight: "3px" }} />
+              <span>Admin Portal</span>
+            </Link>
+          </p>
           <button
             onClick={scrollToTop}
             className="back-to-top-btn"

@@ -2,20 +2,20 @@
 # exit on error
 set -o errexit
 
-if [ -f "requirements.txt" ]; then
-    pip install -r requirements.txt
-elif [ -f "backend/requirements.txt" ]; then
-    pip install -r backend/requirements.txt
+# Navigate to backend directory if manage.py is inside backend/
+if [ -f "backend/manage.py" ]; then
+    cd backend
 fi
 
-if [ -f "manage.py" ]; then
-    python manage.py collectstatic --no-input
-    python manage.py migrate
-    python create_superuser.py
-    python seed_data.py
-elif [ -f "backend/manage.py" ]; then
-    python backend/manage.py collectstatic --no-input
-    python backend/manage.py migrate
-    python backend/create_superuser.py
-    python backend/seed_data.py
+# Install python dependencies
+if [ -f "requirements.txt" ]; then
+    pip install -r requirements.txt
+elif [ -f "../requirements.txt" ]; then
+    pip install -r ../requirements.txt
 fi
+
+# Run management commands
+python manage.py collectstatic --no-input
+python manage.py migrate
+python create_superuser.py
+python seed_data.py

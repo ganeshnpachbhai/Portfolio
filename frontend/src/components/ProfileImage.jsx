@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { User } from "lucide-react";
 
 const ProfileImage = ({
   src,
@@ -12,8 +13,10 @@ const ProfileImage = ({
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [isScanning, setIsScanning] = useState(false);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const [hasError, setHasError] = useState(false);
   const wrapperRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
+
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -301,7 +304,18 @@ const ProfileImage = ({
           transition: "transform 0.2s ease-out",
         }}
       >
-        <img src={src} alt={alt} className="profile-image" />
+        {!hasError ? (
+          <img
+            src={src}
+            alt={alt}
+            className="profile-image"
+            onError={() => setHasError(true)}
+          />
+        ) : (
+          <div className="profile-image-fallback">
+            <User size={64} className="accent-icon" />
+          </div>
+        )}
 
         {/* System 6: System Scan Line Animation Across Frame */}
         {isScanning && !shouldReduceMotion && (
