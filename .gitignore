@@ -13,7 +13,8 @@ ENV/
 
 # Static & Media
 /backend/staticfiles/
-/backend/media/
+!/backend/media/
+
 
 # Frontend / Node
 node_modules/

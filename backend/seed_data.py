@@ -22,7 +22,7 @@ def seed():
             "github_url": "https://github.com/ganeshnpachbhai",
             "linkedin_url": "https://www.linkedin.com/in/ganesh-pachbhai-b341b8272/",
             "profile_image": "profile/Screenshot_2026-08-21_191733.png",
-            "resume_file": "resume/1st2nd.pdf"
+            "resume_file": "resume/Ganesh_Pachbhai_Resume-2.pdf"
         }
     )
     if not created:
