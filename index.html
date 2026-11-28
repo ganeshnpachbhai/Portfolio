@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary Meta Tags -->
+    <title>GANESH.DEV — Project Showcase Studio | Python Full Stack Developer</title>
+    <meta name="title" content="GANESH.DEV — Project Showcase Studio | Python Full Stack Developer" />
+    <meta name="description" content="Portfolio & Project Showcase Studio of Ganesh Pachbhai, a Python Full Stack Developer building robust web platforms, Django applications, relational databases, and thoughtful digital experiences." />
+    <meta name="keywords" content="Ganesh Pachbhai, Python Developer, Django Full Stack, Portfolio, WorkWave, React, Web Developer, Nagpur, Software Engineer" />
+    <meta name="author" content="Ganesh Pachbhai" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ganeshpachbhai.dev/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ganeshpachbhai.dev/" />
+    <meta property="og:title" content="GANESH.DEV — Project Showcase Studio | Python Full Stack Developer" />
+    <meta property="og:description" content="Explore real full-stack web platforms, Django CRUD services, and responsive frontend systems engineered by Ganesh Pachbhai." />
+    <meta property="og:image" content="/images/profile/ganesh-profile.jpeg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://ganeshpachbhai.dev/" />
+    <meta property="twitter:title" content="GANESH.DEV — Project Showcase Studio | Python Full Stack Developer" />
+    <meta property="twitter:description" content="Explore real full-stack web platforms, Django CRUD services, and responsive frontend systems engineered by Ganesh Pachbhai." />
+    <meta property="twitter:image" content="/images/profile/ganesh-profile.jpeg" />
+
+    <!-- Anti-Flash Theme Script (Prevents FOUC on page load) -->
+    <script>
+      (function() {
+        try {
+          var stored = localStorage.getItem('theme');
+          var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && systemDark) || (stored === 'system' && systemDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Google Fonts: Editorial Typography System -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=DM+Serif+Display:ital@0;1&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+    <!-- Dynamic Theme Color matching active mode -->
+    <meta name="theme-color" content="#F3EBDD" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#191B18" media="(prefers-color-scheme: dark)" />
+  </head>
+  <body class="bg-ivory dark:bg-earthDark-bg text-charcoal dark:text-earthDark-text font-sans antialiased selection:bg-terracotta selection:text-ivory min-h-screen transition-colors duration-300">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
